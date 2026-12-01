@@ -1,5 +1,5 @@
-// Offline service worker for the trip app. fcf7e6d0a4df is replaced at build time.
-const V = 'vt-fcf7e6d0a4df';
+// Offline service worker for the trip app. 7c0df187139a is replaced at build time.
+const V = 'vt-7c0df187139a';
 const PAGES = ["./index.html", "./games.html"];
 const CORE = ['./', ...PAGES, './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -35,6 +35,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // The update marker asks for version.json: always the network, never a cached copy.
+  if (url.pathname.endsWith('/version.json')) return;
 
   // The page: try the network briefly (fresh version when there is signal), else the cached copy.
   const page = PAGES.find(p => url.pathname.endsWith(p.slice(1))) || (url.pathname.endsWith('/') ? './index.html' : null);
