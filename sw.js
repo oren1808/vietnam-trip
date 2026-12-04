@@ -1,5 +1,5 @@
-// Offline service worker for the trip app. 35d779be2af9 is replaced at build time.
-const V = 'vt-35d779be2af9';
+// Offline service worker for the trip app. 3e76dc5303f2 is replaced at build time.
+const V = 'vt-3e76dc5303f2';
 const PAGES = ["./index.html", "./games.html"];
 const CORE = ['./', ...PAGES, './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
